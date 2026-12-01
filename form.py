@@ -31,7 +31,7 @@ class Ui_MainWindow(object):
 "QPushButton { background:#2d6cdf; border-radius:6px; padding:8px; }\n"
 "QPushButton:hover { background:#4a86f0; }\n"
 "QPushButton:checked { background:#e67e22; }\n"
-"#btn_on { background:#27ae60; }\n"
+"#btn_on { background:#c0392b; }\n"
 "#btn_off { background:#c0392b; }\n"
 "QLCDNumber { color:#4fc3f7; }\n"
 "QSlider::groove:horizontal { height:6px; background:#3a4560; }\n"
@@ -43,6 +43,7 @@ class Ui_MainWindow(object):
         self.horizontalLayout_2 = QHBoxLayout()
         self.horizontalLayout_2.setObjectName(u"horizontalLayout_2")
         self.comboBox_port = QComboBox(self.centralwidget)
+        self.comboBox_port.addItem("")
         self.comboBox_port.setObjectName(u"comboBox_port")
 
         self.horizontalLayout_2.addWidget(self.comboBox_port)
@@ -91,11 +92,6 @@ class Ui_MainWindow(object):
         self.verticalLayout_2.setObjectName(u"verticalLayout_2")
         self.gridLayout_2 = QGridLayout()
         self.gridLayout_2.setObjectName(u"gridLayout_2")
-        self.btn_heat = QPushButton(self.groupBox_2)
-        self.btn_heat.setObjectName(u"btn_heat")
-
-        self.gridLayout_2.addWidget(self.btn_heat, 2, 0, 1, 1)
-
         self.btn_off = QPushButton(self.groupBox_2)
         self.btn_off.setObjectName(u"btn_off")
 
@@ -106,10 +102,15 @@ class Ui_MainWindow(object):
 
         self.gridLayout_2.addWidget(self.btn_on, 0, 0, 1, 1)
 
-        self.btn_cool = QPushButton(self.groupBox_2)
-        self.btn_cool.setObjectName(u"btn_cool")
+        self.btn_off1 = QPushButton(self.groupBox_2)
+        self.btn_off1.setObjectName(u"btn_off1")
 
-        self.gridLayout_2.addWidget(self.btn_cool, 3, 0, 1, 1)
+        self.gridLayout_2.addWidget(self.btn_off1, 3, 0, 1, 1)
+
+        self.btn_on1 = QPushButton(self.groupBox_2)
+        self.btn_on1.setObjectName(u"btn_on1")
+
+        self.gridLayout_2.addWidget(self.btn_on1, 2, 0, 1, 1)
 
 
         self.verticalLayout_2.addLayout(self.gridLayout_2)
@@ -171,15 +172,17 @@ class Ui_MainWindow(object):
 
     def retranslateUi(self, MainWindow):
         MainWindow.setWindowTitle(QCoreApplication.translate("MainWindow", u"MainWindow", None))
+        self.comboBox_port.setItemText(0, QCoreApplication.translate("MainWindow", u"com3", None))
+
         self.btn_connect.setText(QCoreApplication.translate("MainWindow", u"\u041f\u043e\u0434\u043a\u043b\u044e\u0447\u0438\u0442\u044c", None))
         self.groupBox.setTitle(QCoreApplication.translate("MainWindow", u"\u0421\u043e\u0441\u0442\u043e\u044f\u043d\u0438\u0435  ", None))
         self.label_heater.setText(QCoreApplication.translate("MainWindow", u"\u041d\u0430\u0433\u0440\u0435\u0432\u0430\u0442\u0435\u043b\u044c: \u0432\u044b\u043a\u043b", None))
         self.label_cooler.setText(QCoreApplication.translate("MainWindow", u"\u041e\u0445\u043b\u0430\u0436\u0434\u0435\u043d\u0438\u0435: \u0432\u044b\u043a\u043b", None))
         self.groupBox_2.setTitle(QCoreApplication.translate("MainWindow", u"\u0420\u0443\u0447\u043d\u043e\u0439 \u0440\u0435\u0436\u0438\u043c", None))
-        self.btn_heat.setText(QCoreApplication.translate("MainWindow", u"\u041d\u0430\u0433\u0440\u0435\u0432", None))
-        self.btn_off.setText(QCoreApplication.translate("MainWindow", u"\u0412\u044b\u043a\u043b\u044e\u0447\u0438\u0442\u044c", None))
-        self.btn_on.setText(QCoreApplication.translate("MainWindow", u"\u0412\u043a\u043b\u044e\u0447\u0438\u0442\u044c", None))
-        self.btn_cool.setText(QCoreApplication.translate("MainWindow", u"\u041e\u0445\u043b\u0430\u0436\u0434\u0435\u043d\u0438\u0435 ", None))
+        self.btn_off.setText(QCoreApplication.translate("MainWindow", u"\u0412\u044b\u043a\u043b\u044e\u0447\u0438\u0442\u044c: \u043d\u0430\u0433\u0440\u0435\u0432 ", None))
+        self.btn_on.setText(QCoreApplication.translate("MainWindow", u"\u0412\u043a\u043b\u044e\u0447\u0438\u0442\u044c: \u043d\u0430\u0433\u0440\u0435\u0432", None))
+        self.btn_off1.setText(QCoreApplication.translate("MainWindow", u"\u0412\u044b\u043a\u043b\u044e\u0447\u0438\u0442\u044c: \u043e\u0445\u043b\u0430\u0436\u0434\u0435\u043d\u0438\u0435", None))
+        self.btn_on1.setText(QCoreApplication.translate("MainWindow", u"\u0412\u043a\u043b\u044e\u0447\u0438\u0442\u044c: \u043e\u0445\u043b\u0430\u0436\u0434\u0435\u043d\u0438\u0435", None))
         self.groupBox_3.setTitle(QCoreApplication.translate("MainWindow", u"\u0410\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u0440\u0435\u0436\u0438\u043c ", None))
         self.btn_auto.setText(QCoreApplication.translate("MainWindow", u"\u0410\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u043d\u0441\u043a\u0438\u0439 \u0440\u0435\u0436\u0438\u043c ", None))
         self.label_min_val.setText(QCoreApplication.translate("MainWindow", u"\u041d\u0430\u0433\u0440\u0435\u0432 \u043d\u0438\u0436\u0435: 20", None))
