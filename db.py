@@ -61,11 +61,11 @@ def get_events(limit=50):
         return con.execute(
             "SELECT time, text FROM events ORDER BY id DESC LIMIT ?", (limit,)).fetchall()
 
-
-def random_temperature(prev=None):
+def random_temperature(prev=None, heater=False, cooler=False):
     if prev is None:
         return round(random.uniform(15, 35), 1)
-    return round(min(35, max(15, prev + random.uniform(-1.5, 1.5))), 1)
+    drift = 0.7 if heater else -0.7 if cooler else 0
+    return round(min(35, max(15, prev + drift + random.uniform(-0.5, 0.5))), 1)
 
 
 def fill_random(count=50):
