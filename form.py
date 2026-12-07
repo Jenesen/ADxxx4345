@@ -184,7 +184,7 @@ class Ui_MainWindow(object):
         self.btn_off1.setText(QCoreApplication.translate("MainWindow", u"\u0412\u044b\u043a\u043b\u044e\u0447\u0438\u0442\u044c: \u043e\u0445\u043b\u0430\u0436\u0434\u0435\u043d\u0438\u0435", None))
         self.btn_on1.setText(QCoreApplication.translate("MainWindow", u"\u0412\u043a\u043b\u044e\u0447\u0438\u0442\u044c: \u043e\u0445\u043b\u0430\u0436\u0434\u0435\u043d\u0438\u0435", None))
         self.groupBox_3.setTitle(QCoreApplication.translate("MainWindow", u"\u0410\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u0440\u0435\u0436\u0438\u043c ", None))
-        self.btn_auto.setText(QCoreApplication.translate("MainWindow", u"\u0410\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u043d\u0441\u043a\u0438\u0439 \u0440\u0435\u0436\u0438\u043c ", None))
+        self.btn_auto.setText(QCoreApplication.translate("MainWindow", u"\u0410\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u0440\u0435\u0436\u0438\u043c ", None))
         self.label_min_val.setText(QCoreApplication.translate("MainWindow", u"\u041d\u0430\u0433\u0440\u0435\u0432 \u043d\u0438\u0436\u0435: 20", None))
         self.label_max_val.setText(QCoreApplication.translate("MainWindow", u"\u041e\u0445\u043b\u0430\u0436\u0434\u0435\u043d\u0438\u0435 \u0432\u044b\u0448\u0435: 28", None))
     # retranslateUi

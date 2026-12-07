@@ -138,7 +138,7 @@ QSlider::handle:horizontal { background:#4fc3f7; width:16px; margin:-5px 0; bord
        <item>
         <widget class="QPushButton" name="btn_auto">
          <property name="text">
-          <string>Автоматичнский режим </string>
+          <string>Автоматический режим </string>
          </property>
         </widget>
        </item>

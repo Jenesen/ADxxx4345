@@ -3,6 +3,8 @@ from PySide6.QtCore import QTimer
 from PySide6.QtWidgets import QApplication, QMainWindow
 from form import Ui_MainWindow
 import db
+import serial_port
+
 
 class Window(QMainWindow, Ui_MainWindow):
     def __init__(self):
@@ -10,10 +12,13 @@ class Window(QMainWindow, Ui_MainWindow):
         self.setupUi(self)
         db.init_db()
 
-        self.temp = db.random_temperature()
+        self.temp = None
         self.heater = False
         self.cooler = False
         self.auto = db.get_setting("mode") == "auto"
+
+        self.comboBox_port.clear()
+        self.comboBox_port.addItems(serial_port.list_ports())
 
         for s in (self.slider_min, self.slider_max):
             s.setRange(10, 40)
@@ -39,44 +44,72 @@ class Window(QMainWindow, Ui_MainWindow):
         self.refresh()
 
     def toggle_connect(self):
-        if self.timer.isActive():
+        if serial_port.is_connected():
             self.timer.stop()
+            serial_port.disconnect()
             self.btn_connect.setText("Подключить")
-        else:
-            self.timer.start(1000)
-            self.btn_connect.setText("Отключить")
+            self.statusbar.showMessage("Порт закрыт")
+            return
+        try:
+            serial_port.connect(self.comboBox_port.currentText())
+        except Exception as error:
+            self.statusbar.showMessage(f"Не удалось открыть порт: {error}")
+            return
+        self.heater = False
+        self.cooler = False
+        self.timer.start(300)
+        self.btn_connect.setText("Отключить")
+        self.statusbar.showMessage("Порт открыт, ждём данные от Arduino")
+        self.refresh()
 
     def tick(self):
-        self.temp = db.random_temperature(self.temp, self.heater, self.cooler)
+        data = serial_port.read_data()
+        if data is None:
+            return
+        if "error" in data:
+            self.statusbar.showMessage("Ошибка датчика температуры")
+            return
+        self.temp = data["temperature"]
         if self.auto:
             self.auto_control()
         db.add_measurement(self.temp, self.heater, self.cooler)
         self.refresh()
 
+    def apply_state(self, heater, cooler):
+        self.heater = heater
+        self.cooler = cooler
+        serial_port.send_command("HEATER", heater)
+        serial_port.send_command("COOLER", cooler)
+
     def auto_control(self):
         lo, hi = self.slider_min.value(), self.slider_max.value()
-        old = (self.heater, self.cooler)
-        self.heater = self.temp < lo
-        self.cooler = self.temp > hi
-        if (self.heater, self.cooler) != old:
-            if self.heater:
+        heater = self.temp < lo
+        cooler = self.temp > hi
+        if (heater, cooler) != (self.heater, self.cooler):
+            self.apply_state(heater, cooler)
+            if heater:
                 db.add_event(f"Температура {self.temp} ниже нормы: нагреватель включён")
-            elif self.cooler:
+            elif cooler:
                 db.add_event(f"Температура {self.temp} выше нормы: охлаждение включено")
             else:
                 db.add_event(f"Температура {self.temp} в норме: всё выключено")
 
     def manual(self, heater=None, cooler=None):
+        if not serial_port.is_connected():
+            self.statusbar.showMessage("Сначала нажмите «Подключить»")
+            return
         if self.auto:
             self.btn_auto.setChecked(False)
+        new_heater, new_cooler = self.heater, self.cooler
         if heater is not None:
-            self.heater = heater
+            new_heater = heater
             if heater:
-                self.cooler = False
+                new_cooler = False
         if cooler is not None:
-            self.cooler = cooler
+            new_cooler = cooler
             if cooler:
-                self.heater = False
+                new_heater = False
+        self.apply_state(new_heater, new_cooler)
         db.add_event(f"Вручную: нагреватель {'вкл' if self.heater else 'выкл'}, "
                      f"охлаждение {'вкл' if self.cooler else 'выкл'}")
         self.refresh()
@@ -97,10 +130,18 @@ class Window(QMainWindow, Ui_MainWindow):
         db.set_setting("max_temp", hi)
 
     def refresh(self):
-        self.lcd_temp.display(round(self.temp))
+        if self.temp is None:
+            self.lcd_temp.display("--")
+        else:
+            self.lcd_temp.display(round(self.temp))
+            self.statusbar.showMessage(f"Температура: {self.temp} °C")
         self.label_heater.setText("Нагреватель: " + ("вкл" if self.heater else "выкл"))
         self.label_cooler.setText("Охлаждение: " + ("вкл" if self.cooler else "выкл"))
-        self.statusbar.showMessage(f"Температура: {self.temp} °C")
+
+    def closeEvent(self, event):
+        serial_port.disconnect()
+        super().closeEvent(event)
+
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)
